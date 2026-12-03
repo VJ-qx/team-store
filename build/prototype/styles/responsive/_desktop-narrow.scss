@@ -1,0 +1,34 @@
+// Narrow desktop overrides (below 1280px, the prototype's minimum width).
+// Derived: the desktop layout runs fluid here, so leaderboard headings and
+// store names wrap instead of clipping. From 1280px up the prototype's own
+// ellipsis ("AVG. ORDER V...") stays.
+// Grouped in the order of the partials in app.scss.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@include desktop-narrow {
+  // ─── Component: leaderboard ───
+  .sort-button {
+    white-space: normal;
+
+    &--end {
+      text-align: right;
+    }
+  }
+
+  .sort-button__label,
+  .leaderboard__store-name {
+    overflow: visible;
+  }
+
+  .leaderboard__store-name {
+    white-space: normal;
+  }
+
+  // ─── Page: overview ───
+  // Actions drop below the title block when both no longer fit on one line.
+  .overview__head {
+    flex-wrap: wrap;
+    row-gap: $space-16;
+  }
+}

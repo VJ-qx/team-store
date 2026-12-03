@@ -1,0 +1,215 @@
+// Mobile overrides (743px and below), applied on top of the tablet
+// overrides. Derived breakpoint: the layout reflows down to 320px with no
+// horizontal page scroll (development standard, sections 8 and 10). Desktop
+// spacing stays wherever it fits and shrinks only by the measured shortfall
+// (spec, derived rules, QA pass 2 clarification c).
+// Grouped in the order of the partials in app.scss.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@include mobile {
+  // ─── Layout: header ───
+  // Two rows: brand and account menu, then the section tabs full width.
+  // Row 1 keeps at least 8px between the brand link and the account button.
+  // When it is short, the side padding gives way first (40px, down to 16px),
+  // then the brand link's two 20px gaps together (down to 8px) (rule c2).
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0 clamp(#{$header-padding-x-min}, calc((100% - #{$header-brand-width + $header-row1-free-min + $header-account-width}) / 2), #{$header-padding-x});
+    container-type: inline-size;
+
+    &__brand {
+      min-height: $header-row-height-mobile;
+    }
+
+    &__brand,
+    &__wordmark {
+      gap: clamp(#{$header-brand-gap-min}, calc((100cqw - #{$header-brand-width - 2 * $header-brand-gap + $header-row1-free-min + $header-account-width}) / 2), #{$header-brand-gap});
+    }
+  }
+
+  // The three tabs fill row 2 edge to edge; their 18px padding gives up only
+  // what the row is short.
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    container-type: inline-size;
+
+    &__list {
+      gap: 0;
+      width: 100%;
+    }
+
+    &__item {
+      flex: 1 1 auto;
+    }
+
+    &__link {
+      flex: 1 1 auto;
+      justify-content: center;
+      min-height: $nav-row-height-mobile;
+      padding: 0 clamp(0px, calc((100cqw - #{$header-tabs-text-width}) / 6), #{$space-18});
+    }
+  }
+
+  // ─── Component: search field ───
+  .search-field {
+    min-width: 0;
+  }
+
+  // ─── Component: store scope ───
+  .store-scope__menu {
+    max-width: calc(100vw - #{$modal-viewport-margin});
+  }
+
+  // ─── Component: section head ───
+  .section-head {
+    flex-wrap: wrap;
+    gap: $space-4 $space-12;
+
+    &__titles {
+      flex-wrap: wrap;
+      row-gap: $space-2;
+    }
+  }
+
+  // ─── Component: stat card ───
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // ─── Component: panel ───
+  .panel__head {
+    flex-wrap: wrap;
+    gap: $space-12;
+  }
+
+  // ─── Component: revenue chart ───
+  // The chart itself stays fluid (the script narrows the axis margins, then
+  // thins the x labels, to fit).
+  .revenue-chart__legend {
+    flex-wrap: wrap;
+    row-gap: $space-4;
+  }
+
+  // ─── Component: leaderboard ───
+  // Two columns of label / value pairs while a pair fits, else one.
+  .leaderboard__row {
+    grid-template-columns: repeat(auto-fit, minmax(max(#{$leaderboard-stack-min-column}, calc((100% - #{$leaderboard-stack-gap-x}) / 2)), 1fr));
+  }
+
+  // ─── Component: window row ───
+  // The raised pill stays beside the name until the name would be squeezed.
+  .window-row__head {
+    flex-wrap: wrap;
+    row-gap: $space-8;
+  }
+
+  // The name column always stays beside the avatar; a name longer than
+  // the row wraps instead of being clipped.
+  .window-row__info {
+    flex: 1 1 auto;
+    max-width: calc(100% - #{$avatar-32 + $space-12});
+  }
+
+  .window-row__name {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .window-row__head .pill {
+    margin-left: auto;
+  }
+
+  // ─── Component: roster row ───
+  // Pill and Review stay beside the name until the name would be squeezed.
+  .roster-row {
+    flex-wrap: wrap;
+    row-gap: $space-8;
+  }
+
+  .roster-row__info {
+    flex: 1 1 auto;
+    max-width: calc(100% - #{$avatar-32 + $space-12});
+  }
+
+  .roster-row__name {
+    overflow: visible;
+    white-space: normal;
+  }
+
+  .roster-row__actions {
+    margin-left: auto;
+  }
+
+  // The team line wraps under the name. Only its longest word counts toward
+  // the space the name column needs, so the pill and Review drop beneath
+  // before the name or any word of the team line would overflow.
+  .roster-row__team {
+    width: min-content;
+    min-width: 100%;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  // ─── Component: skeleton (empty state) ───
+  // Ghost leaderboard: the figure columns keep their headings' width, the
+  // store column and the skeleton bars give way, so the table never
+  // outgrows its panel.
+  .ghost-table__head,
+  .ghost-table__row {
+    grid-template-columns: minmax(0, 2fr) minmax(min-content, 1fr) minmax(min-content, 1fr) minmax(min-content, 0.8fr);
+  }
+
+  .ghost-table__store {
+    min-width: 0;
+  }
+
+  .ghost-table__lines {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ghost-table .skeleton {
+    max-width: 100%;
+  }
+
+  // Narrow empty-state column: the chart and leaderboard panels drop to
+  // 16px side padding, which their content needs (rule c).
+  .empty-layout__column {
+    container: empty-column / inline-size;
+  }
+
+  @include container-max(empty-column, $empty-column-narrow) {
+    .empty-layout__column:first-child > .panel {
+      padding-right: $space-16;
+      padding-left: $space-16;
+    }
+  }
+
+  // Ghost chart too narrow for nine month labels: every other one shows
+  // (the last always does), as on the live chart.
+  .ghost-chart {
+    container: ghost-chart / inline-size;
+  }
+
+  @include container-max(ghost-chart, $ghost-chart-narrow) {
+    .ghost-chart__bar-col:nth-child(even) .ghost-chart__month {
+      visibility: hidden;
+    }
+  }
+
+  // ─── Component: toast ───
+  .toast {
+    width: max-content;
+    max-width: calc(100vw - #{$modal-viewport-margin});
+  }
+
+  // ─── Page: overview ───
+  .empty-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

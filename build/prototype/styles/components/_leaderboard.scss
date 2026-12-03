@@ -1,0 +1,219 @@
+// Top Performing Stores leaderboard: sortable column headers and rows that
+// each open their store. Columns follow the prototype grid
+// minmax(190px, 1.8fr) repeat(7, 1fr) with a 12px gap: the store column gets
+// 1.8 shares of the width left after the gaps, the seven others split the
+// rest equally, and every cell after the first starts with the 12px gap as
+// left padding. Table layout ignores calc() with percentages, so the store
+// width is computed from the container width (cqw).
+@use "sass:math";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+$leaderboard-gaps-total: ($leaderboard-columns - 1) * $leaderboard-column-gap;
+$leaderboard-store-fraction: math.div($leaderboard-store-fr, $leaderboard-store-fr + $leaderboard-columns - 1);
+// Fallback without container units: the same share of the desktop width.
+$leaderboard-store-share: math.div(($leaderboard-reference-width - $leaderboard-gaps-total) * $leaderboard-store-fraction, $leaderboard-reference-width) * 100%;
+
+@function leaderboard-store-width($table-width) {
+  @return max(#{$leaderboard-store-min-width}, calc((#{$table-width} - #{$leaderboard-gaps-total}) * #{$leaderboard-store-fraction}));
+}
+
+// The panel holding the table is its size container (the store column
+// reads its width).
+.leaderboard-panel {
+  container-type: inline-size;
+}
+
+.leaderboard {
+  width: 100%;
+  // Separate borders, drawn on the cells, so each row box is exactly the
+  // prototype's 65px row (its focus ring lines up with the prototype's).
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  &__cell {
+    padding: $space-16 0;
+    font-weight: inherit;
+    text-align: left;
+    vertical-align: middle;
+
+    & + & {
+      padding-left: rem($leaderboard-column-gap);
+    }
+
+    &--store {
+      // Percentage first for browsers without container units.
+      width: $leaderboard-store-share;
+      width: leaderboard-store-width(100cqw);
+    }
+
+    &--numeric {
+      padding-right: $space-24;
+      text-align: right;
+    }
+
+    &--head {
+      padding-top: 0;
+      padding-bottom: $space-12;
+      border-bottom: $border-width solid $color-line;
+    }
+  }
+
+  &__head-row {
+    color: $color-muted;
+    font-size: $font-size-11;
+    font-weight: $font-weight-bold;
+    letter-spacing: $tracking-column;
+    text-transform: uppercase;
+  }
+
+  // Rows render with control metrics (line-height normal), as in the prototype.
+  &__row {
+    position: relative;
+    line-height: $line-height-control;
+    cursor: pointer;
+
+    &:hover {
+      background: $color-surface-tint;
+    }
+  }
+
+  &__row > &__cell {
+    border-bottom: $border-width solid $color-line-soft;
+  }
+
+  // The store link covers the whole row, so a click anywhere opens the store.
+  &__store {
+    display: flex;
+    align-items: center;
+    gap: $space-12;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    // Focus shows on the whole row, as on the prototype's row button.
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible::after {
+      @include default-focus-ring;
+    }
+  }
+
+  &__store-text {
+    min-width: 0;
+  }
+
+  &__store-name {
+    @include ellipsis;
+    display: block;
+    color: $color-ink;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-bold;
+  }
+
+  &__store-sport {
+    display: block;
+    color: $color-muted;
+    font-size: $font-size-12;
+  }
+
+  &__mono {
+    color: $color-ink;
+    font-family: $font-mono;
+    font-size: $font-size-13-5;
+
+    &--muted {
+      color: $color-muted;
+      font-size: $font-size-13;
+    }
+
+    &--strong {
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__metric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: $space-4;
+  }
+
+  &__metric-value {
+    color: $color-ink;
+    font-family: $font-mono;
+    font-size: $font-size-13;
+  }
+
+  &__metric-sub {
+    color: $color-muted;
+    font-size: $font-size-11-5;
+  }
+
+  &__trend {
+    font-size: $font-size-12-5;
+  }
+
+  &__trend-value {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__empty {
+    padding: $space-32 0;
+    color: $color-muted;
+    font-size: $font-size-13;
+    text-align: center;
+  }
+}
+
+// Column header button: label, then an arrow showing the sort state.
+.sort-button {
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $color-muted;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+
+  &--end {
+    justify-content: flex-end;
+  }
+
+  &--padded {
+    padding-right: $space-24;
+  }
+
+  &.is-active {
+    color: $color-ink;
+  }
+
+  &__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__icon {
+    opacity: $opacity-sort-idle;
+  }
+
+  &.is-active &__icon {
+    opacity: 1;
+  }
+}

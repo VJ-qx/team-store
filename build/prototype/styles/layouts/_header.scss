@@ -1,0 +1,90 @@
+// Team Stores workspace header: brand link, section nav, account menu slot.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  display: flex;
+  align-items: stretch;
+  height: $header-height;
+  padding: 0 $header-padding-x;
+  background: $color-surface;
+  border-bottom: $border-width solid $color-line-header;
+
+  &__brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: $space-20;
+    color: $color-ink;
+    text-decoration: none;
+  }
+
+  &__logo {
+    display: block;
+    width: auto;
+    height: $header-logo-height;
+  }
+
+  // "TEAM STORES", preceded by the 1px vertical divider.
+  &__wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-20;
+    font-size: $font-size-17;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: $tracking-wordmark;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: $border-width;
+      height: $header-divider-height;
+      background: $color-divider;
+    }
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-self: stretch;
+  margin-left: $space-44;
+
+  &__list {
+    @include list-reset;
+    display: flex;
+    gap: $space-4;
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    padding: 0 $space-18;
+    border-bottom: $border-width-nav solid transparent;
+    color: $color-nav;
+    font-size: $font-size-15;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: $tracking-nav;
+    text-decoration: none;
+    white-space: nowrap;
+
+    @include motion-safe {
+      transition: color $duration-160, border-color $duration-160;
+    }
+
+    &:hover {
+      color: $color-ink;
+    }
+
+    &[aria-current="page"] {
+      border-bottom-color: $color-accent;
+      color: $color-accent;
+    }
+  }
+}

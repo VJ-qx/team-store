@@ -1,0 +1,162 @@
+// Tablet overrides (1023px and below). Derived breakpoint (spec, Breakpoint
+// overrides, derived rules a to d): only what no longer fits changes; touch
+// targets reach 44px (primary) and 24px (text actions) without changing the
+// drawn size or the layout.
+// Grouped in the order of the partials in app.scss.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+@include tablet {
+  // ─── Layout: header ───
+  // The nav margin is the first spacing to give way, and only by the
+  // header's shortfall (44px while everything fits).
+  .site-nav {
+    margin-left: clamp(0px, calc(100% - #{$header-brand-width + $header-nav-width + $header-account-width}), #{$space-44});
+  }
+
+  // ─── Component: button ───
+  .button--dark {
+    position: relative;
+    @include touch-area($touch-target-primary);
+  }
+
+  .text-link {
+    position: relative;
+    @include touch-area($touch-target-secondary);
+  }
+
+  // ─── Component: search field ───
+  // Fills the rest of the actions row while 240px remain, else takes its
+  // own row.
+  .search-field {
+    flex: 1 1 $search-min-width;
+  }
+
+  // The input grows to 44px inside the field; the field keeps its size.
+  .search-field__input {
+    margin: (-$space-2) 0;
+    padding-top: $space-14;
+    padding-bottom: $space-14;
+  }
+
+  // ─── Component: store scope ───
+  .store-scope__trigger {
+    position: relative;
+    @include touch-area($touch-target-primary);
+  }
+
+  .store-scope__clear {
+    @include touch-area($touch-target-secondary);
+  }
+
+  // ─── Component: store card ───
+  .store-card__action {
+    position: relative;
+    @include touch-area($touch-target-primary);
+  }
+
+  // ─── Component: stat card ───
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // ─── Component: scale toggle ───
+  .scale-toggle__option {
+    position: relative;
+    @include touch-area($touch-target-primary);
+  }
+
+  // ─── Component: leaderboard ───
+  // Stacked rows: the store on the first line, the seven figures as
+  // label / value pairs beneath. The column headings become a row of sort
+  // buttons above the rows.
+  .leaderboard,
+  .leaderboard__head,
+  .leaderboard__body {
+    display: block;
+  }
+
+  .leaderboard__head-row {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: $space-16;
+    padding-bottom: $space-12;
+    border-bottom: $border-width solid $color-line;
+  }
+
+  .leaderboard__cell--head {
+    display: block;
+    width: auto;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .leaderboard__cell + .leaderboard__cell {
+    padding-left: 0;
+  }
+
+  .sort-button {
+    width: auto;
+    min-height: $touch-target-secondary;
+    white-space: nowrap;
+
+    &--padded {
+      padding-right: 0;
+    }
+  }
+
+  .leaderboard__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $leaderboard-stack-gap-y $leaderboard-stack-gap-x;
+    padding: $space-16 0;
+    border-bottom: $border-width solid $color-line-soft;
+  }
+
+  .leaderboard__row > .leaderboard__cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-12;
+    padding: 0;
+    border-bottom: 0;
+    text-align: left;
+
+    &:first-child {
+      grid-column: 1 / -1;
+    }
+
+    // Column name before each figure; hidden from screen readers, which
+    // already announce the column header.
+    &[data-label]::before {
+      content: attr(data-label);
+      content: attr(data-label) / "";
+      color: $color-muted;
+      font-family: $font-body;
+      font-size: $font-size-11;
+      font-weight: $font-weight-bold;
+      letter-spacing: $tracking-column;
+      text-transform: uppercase;
+    }
+  }
+
+  .leaderboard__metric {
+    width: $leaderboard-stack-metric-width;
+  }
+
+  // ─── Component: roster row ───
+  .roster-row__review {
+    position: relative;
+    @include touch-area($touch-target-primary);
+  }
+
+  // ─── Page: overview ───
+  .overview__actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .empty-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

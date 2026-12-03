@@ -1,0 +1,16 @@
+// Main content area below the header: page background, centered 1376px
+// content column with a 32px minimum gutter.
+@use "../variables" as *;
+
+.page-content {
+  display: block;
+  min-width: 0;
+  min-height: calc(100vh - #{$main-min-height-offset});
+  padding: $space-28 max(#{$page-gutter}, calc((100% - #{$content-max-width}) / 2)) $space-80;
+  background: $color-page-bg;
+
+  // Empty-state screen: fixed 32px gutters, no centered column.
+  &--full {
+    padding: $space-28 $page-gutter $space-80;
+  }
+}

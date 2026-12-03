@@ -1,0 +1,66 @@
+// Frequently Visited shelf: label row, horizontally scrolling row of
+// condensed store cards, and the empty box shown before any store is opened.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.frequent-shelf {
+  margin-bottom: $space-20;
+
+  &__list {
+    @include list-reset;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: $space-12;
+    padding-bottom: $space-6;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+  &__item {
+    flex: 0 0 $store-card-width;
+    width: $store-card-width;
+    min-width: 0;
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    gap: $space-16;
+    padding: $space-18 $space-22;
+    border: $border-width dashed $color-border-input;
+    border-radius: $radius-10;
+    background: $color-surface;
+  }
+
+  &__empty-tile {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $empty-tile-size;
+    height: $empty-tile-size;
+    border-radius: $radius-9;
+    background: $color-fill-soft;
+    color: $color-muted-light;
+  }
+
+  &__empty-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__empty-title {
+    margin: 0;
+    color: $color-ink;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-extrabold;
+  }
+
+  &__empty-copy {
+    margin: $space-3 0 0;
+    color: $color-muted;
+    font-size: $font-size-12-5;
+  }
+}

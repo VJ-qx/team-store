@@ -1,0 +1,124 @@
+// Shared mixins: breakpoints, motion, text and accessibility helpers.
+@use "sass:math";
+@use "variables" as *;
+
+// ─── Breakpoints (used only in styles/responsive/) ───
+// desktop-narrow: below 1280px. tablet: 1023px and below. mobile: 743px and below.
+@mixin desktop-narrow {
+  @media (max-width: #{$breakpoint-desktop-min - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet-max) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile-max) {
+    @content;
+  }
+}
+
+// Width query on a named container, for a region whose own width decides
+// its layout (used inside the breakpoint partials).
+@mixin container-max($name, $width) {
+  @container #{$name} (max-width: #{$width}) {
+    @content;
+  }
+}
+
+// ─── Motion ───
+// Transitions and animations run only when the user has not asked for
+// reduced motion.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+// ─── Lists ───
+// A <ul> used for layout: no bullets, no browser margin or indent.
+@mixin list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ─── Text ───
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Uppercase section label (Frequently Visited, Performance summary, KPI labels).
+@mixin section-label {
+  font-size: $font-size-12;
+  font-weight: $font-weight-bold;
+  letter-spacing: $tracking-label;
+  text-transform: uppercase;
+  color: $color-muted;
+}
+
+// ─── Accessibility ───
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// The browser's own focus ring (what the prototype's buttons show).
+@mixin default-focus-ring {
+  outline: auto 1px;
+  outline: -webkit-focus-ring-color auto 1px;
+  outline-offset: 0;
+}
+
+// Grows the pointer and touch hit area to $size around the element without
+// changing its drawn size or the layout. The element must be positioned.
+@mixin touch-area($size) {
+  &::after {
+    content: "";
+    position: absolute;
+    top: min(0px, calc((100% - #{$size}) / 2));
+    right: min(0px, calc((100% - #{$size}) / 2));
+    bottom: min(0px, calc((100% - #{$size}) / 2));
+    left: min(0px, calc((100% - #{$size}) / 2));
+  }
+}
+
+// Inline text link styled as the prototype's plain blue text button.
+@mixin text-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $color-link;
+  font-size: $font-size-13;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-control;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+// Monogram circle: size and initials size vary per use.
+@mixin monogram($size, $font-size) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+  border-radius: $radius-round;
+  font-size: $font-size;
+  font-weight: $font-weight-extrabold;
+  color: $color-on-dark;
+}

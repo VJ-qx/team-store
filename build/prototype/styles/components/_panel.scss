@@ -1,0 +1,61 @@
+// Card shell for the Overview's sections: title, optional subtitle, optional
+// control or link on the right, and a footnote row.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.panel {
+  padding: $space-20 $space-24;
+  border: $border-width solid $color-line;
+  border-radius: $radius-12;
+  background: $color-surface;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-16;
+  }
+
+  &__title {
+    margin: 0;
+    color: $color-ink;
+    font-size: $font-size-15-5;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: $tracking-title;
+  }
+
+  &__subtitle {
+    margin: $space-4 0 0;
+    color: $color-muted;
+    font-size: $font-size-12;
+    line-height: $line-height-subtitle;
+  }
+
+  &__footnote {
+    display: flex;
+    align-items: center;
+    gap: $space-8;
+    margin: 0;
+    padding-top: $space-16;
+    color: $color-muted;
+    font-size: $font-size-12-5;
+  }
+
+  // Centered message when a panel has no rows.
+  &__empty {
+    margin: 0;
+    padding: $space-24 0;
+    color: $color-muted;
+    font-size: $font-size-13;
+    text-align: center;
+  }
+
+  // Muted explanatory note at the end of an empty-state panel.
+  &__note {
+    margin: 0;
+    padding: $space-16 0 $space-4;
+    color: $color-muted;
+    font-size: $font-size-12-5;
+    line-height: $line-height-note;
+  }
+}

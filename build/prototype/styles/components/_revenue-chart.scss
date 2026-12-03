@@ -1,0 +1,235 @@
+// Revenue & Dealer Profit chart: KPI tiles, legend, dual-axis line chart
+// (SVG drawn by scripts/components/revenue-chart.js), hover zones, tooltip.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.revenue-chart {
+  &__kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-12;
+    margin: 0;
+  }
+
+  &__kpi {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-3-5;
+    min-width: $chart-tile-min-width;
+    padding: $space-16;
+    border: $border-width solid $color-border;
+    border-radius: $radius-8;
+    background: $color-surface;
+  }
+
+  &__kpi-label {
+    color: $color-muted-label;
+    font-size: $font-size-12;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-16;
+    letter-spacing: $tracking-tile-label;
+  }
+
+  &__kpi-value {
+    display: flex;
+    align-items: baseline;
+    gap: $space-8;
+    margin: 0;
+  }
+
+  &__kpi-number {
+    color: $color-ink;
+    font-size: $font-size-24;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-32;
+    letter-spacing: $tracking-tight;
+  }
+
+  &__kpi-delta {
+    font-size: $font-size-14;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-20;
+    letter-spacing: $tracking-title;
+
+    &--up {
+      color: $color-positive;
+    }
+
+    &--down {
+      color: $color-accent;
+    }
+  }
+
+  &__legend {
+    @include list-reset;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: $space-20;
+    padding: $space-14 0 $space-10;
+    color: $color-ink;
+    font-size: $font-size-12-5;
+    font-weight: $font-weight-semibold;
+  }
+
+  // Each legend entry starts with its series' color dot.
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-7;
+
+    &::before {
+      content: "";
+      width: $legend-dot-size;
+      height: $legend-dot-size;
+      border-radius: $radius-pill;
+    }
+
+    &--revenue::before {
+      background: $color-chart-revenue;
+    }
+
+    &--profit::before {
+      background: $color-chart-profit;
+    }
+  }
+
+  &__legend-note {
+    color: $color-muted;
+    font-weight: $font-weight-regular;
+  }
+
+  &__plot {
+    position: relative;
+  }
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: $chart-height;
+  }
+
+  &__gridline {
+    stroke: $color-grid;
+    stroke-dasharray: $chart-grid-dash;
+  }
+
+  &__baseline {
+    stroke: $color-line;
+  }
+
+  &__ticks {
+    font-family: $font-mono;
+    font-size: $font-size-11;
+
+    &--left {
+      fill: $color-axis-text;
+      text-anchor: end;
+    }
+
+    &--right {
+      fill: $color-chart-profit-axis;
+      text-anchor: start;
+    }
+  }
+
+  &__crosshair {
+    stroke: $color-border;
+    stroke-dasharray: $chart-crosshair-dash;
+  }
+
+  &__line {
+    fill: none;
+    stroke-width: $chart-line-width;
+    stroke-linecap: round;
+
+    &--revenue {
+      stroke: $color-chart-revenue;
+    }
+
+    &--profit {
+      stroke: $color-chart-profit;
+    }
+  }
+
+  &__dot {
+    fill: $color-surface;
+    stroke-width: $chart-line-width;
+
+    &--revenue {
+      stroke: $color-chart-revenue;
+    }
+
+    &--profit {
+      stroke: $color-chart-profit;
+    }
+  }
+
+  &__labels {
+    fill: $color-muted-light;
+    font-size: $font-size-11;
+    text-anchor: middle;
+
+    &--dense {
+      font-size: $font-size-9-5;
+    }
+  }
+
+  &__label--current {
+    fill: $color-ink;
+    font-weight: $font-weight-bold;
+  }
+
+  // One transparent hover zone per data point; position and width come
+  // from the chart geometry (--zone-left, --zone-width).
+  &__zone {
+    position: absolute;
+    top: 0;
+    bottom: $chart-zone-bottom;
+    left: var(--zone-left);
+    width: var(--zone-width);
+    cursor: default;
+  }
+
+  &__tooltip {
+    position: absolute;
+    top: -$space-6;
+    left: var(--tooltip-left);
+    z-index: $z-chart-tooltip;
+    padding: $space-8 $space-12;
+    border-radius: $radius-8;
+    background: $color-ink;
+    color: $color-on-dark;
+    box-shadow: $shadow-tooltip;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  &__tooltip-title {
+    margin: 0 0 $space-3;
+    color: $color-axis-text;
+    font-size: $font-size-11;
+  }
+
+  &__tooltip-value {
+    margin: 0;
+    font-family: $font-mono;
+    font-size: $font-size-12-5;
+    font-weight: $font-weight-bold;
+
+    &--revenue {
+      color: $color-tooltip-revenue;
+    }
+
+    &--profit {
+      color: $color-tooltip-profit;
+    }
+  }
+
+  &__tooltip-unit {
+    color: $color-axis-text;
+    font-weight: $font-weight-regular;
+  }
+}

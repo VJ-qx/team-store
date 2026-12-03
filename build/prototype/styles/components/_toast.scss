@@ -1,0 +1,41 @@
+// Toast confirmation at the bottom center of the viewport.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.toast {
+  position: fixed;
+  bottom: $space-24;
+  left: 50%;
+  z-index: $z-toast;
+  display: flex;
+  align-items: center;
+  gap: $space-12;
+  padding: $space-12 $space-20;
+  border-radius: $radius-6;
+  background: $color-ink;
+  color: $color-on-dark;
+  box-shadow: $shadow-toast;
+  font-size: $font-size-13;
+  font-weight: $font-weight-medium;
+  transform: translateX(-50%);
+
+  @include motion-safe {
+    animation: toast-in $duration-250 ease;
+  }
+
+  &__icon {
+    color: $color-toast-check;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, $space-8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

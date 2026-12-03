@@ -1,0 +1,132 @@
+// Base element rules, shared helpers (icon, visually hidden, skip link).
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+// Shared with the scripts (the chart reads it).
+:root {
+  --breakpoint-desktop-min: #{$breakpoint-desktop-min};
+  --breakpoint-tablet-max: #{$breakpoint-tablet-max};
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: $color-page-bg;
+  color: $color-ink;
+  font-family: $font-body;
+  font-size: $font-size-14;
+  line-height: $line-height-base;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Buttons keep the browser's control font metrics (line-height normal);
+// each control sets its own size and weight.
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+// Set on <body> while a modal dialog is open.
+.is-scroll-locked {
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: $space-12;
+  height: $space-12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-border-input;
+  border: $scrollbar-thumb-border solid $color-surface;
+  border-radius: $radius-10;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// Line icon drawn from assets/icons.svg; size comes from the width and
+// height attributes, stroke width from the modifiers.
+.icon {
+  display: block;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: $icon-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &--stroke-1-8 {
+    stroke-width: $icon-stroke-1-8;
+  }
+
+  &--stroke-2 {
+    stroke-width: $icon-stroke-2;
+  }
+
+  &--stroke-2-2 {
+    stroke-width: $icon-stroke-2-2;
+  }
+
+  &--stroke-2-4 {
+    stroke-width: $icon-stroke-2-4;
+  }
+
+  &--stroke-2-5 {
+    stroke-width: $icon-stroke-2-5;
+  }
+
+  &--stroke-3-5 {
+    stroke-width: $icon-stroke-3-5;
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// First focusable element: hidden until it receives keyboard focus.
+.skip-link {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: $space-16;
+    left: $space-16;
+    z-index: $z-skip-link;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: $space-12 $space-16;
+    clip: auto;
+    border-radius: $radius-8;
+    background: $color-ink;
+    color: $color-on-dark;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-bold;
+    text-decoration: none;
+  }
+}

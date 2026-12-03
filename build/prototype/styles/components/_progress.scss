@@ -1,0 +1,54 @@
+// Progress track (native <progress>) and the thin decorative meter bar
+// used in the leaderboard. Meter fill width comes from --meter-value.
+@use "../variables" as *;
+
+.progress {
+  display: block;
+  width: 100%;
+  height: $progress-height;
+  border: 0;
+  border-radius: $radius-pill;
+  overflow: hidden;
+  background: $color-track;
+  appearance: none;
+
+  &::-webkit-progress-bar {
+    border-radius: $radius-pill;
+    background: $color-track;
+  }
+
+  &::-webkit-progress-value {
+    border-radius: $radius-pill;
+    background: $color-progress;
+  }
+
+  &::-moz-progress-bar {
+    border-radius: $radius-pill;
+    background: $color-progress;
+  }
+}
+
+.meter {
+  display: block;
+  width: $leaderboard-meter-width;
+  height: $meter-height;
+  border-radius: $radius-pill;
+  overflow: hidden;
+  background: $color-grid;
+
+  &__fill {
+    display: block;
+    width: var(--meter-value, 0%);
+    height: 100%;
+    border-radius: $radius-pill;
+    background: $color-ink;
+
+    &--positive {
+      background: $color-positive;
+    }
+
+    &--warning {
+      background: $color-warning;
+    }
+  }
+}

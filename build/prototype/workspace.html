@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Team Stores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="site-header__brand" href="workspace.html" title="Overview" data-overview-home>
+      <img class="site-header__logo" src="assets/qx-logo.png" alt="Team Stores" width="388" height="320">
+      <span class="site-header__wordmark">TEAM STORES</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Team Stores">
+      <ul class="site-nav__list">
+        <li class="site-nav__item"><a class="site-nav__link" href="workspace.html" aria-current="page" data-overview-tab>OVERVIEW</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="stores.html">STORES</a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="earnings.html">EARNINGS</a></li>
+      </ul>
+    </nav>
+
+    <div class="account-menu" data-account-menu>
+      <button class="account-menu__trigger" type="button" title="Account menu" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu-list" data-account-trigger>
+        <span class="account-menu__avatar" aria-hidden="true" data-account-initials>HM</span>
+        <span class="visually-hidden" data-account-label>Account menu for Hingle McCringleberry</span>
+        <svg class="icon icon--stroke-2-2 account-menu__chevron" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron-down"></use></svg>
+      </button>
+      <div class="account-menu__list" id="account-menu-list" role="menu" aria-label="Account" hidden data-account-list>
+        <a class="account-menu__item" role="menuitem" tabindex="-1" href="account.html">
+          <svg class="icon icon--stroke-1-8" width="19" height="19" aria-hidden="true" focusable="false"><use href="assets/icons.svg#user"></use></svg>
+          My Account
+        </a>
+        <a class="account-menu__item" role="menuitem" tabindex="-1" href="https://customizer.prolook.com/" target="_blank" rel="noopener" data-customizer-link>
+          <span class="account-menu__glyph"><img class="account-menu__glyph-img" src="assets/prolook-mark-ink.png" alt="" width="1690" height="1120" data-customizer-glyph></span>
+          Customizer
+        </a>
+        <a class="account-menu__item" role="menuitem" tabindex="-1" href="orders.html?origin=overview">
+          <svg class="icon icon--stroke-1-8" width="19" height="19" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>
+          Orders
+        </a>
+        <a class="account-menu__item" role="menuitem" tabindex="-1" href="stock-vault.html">
+          <svg class="icon icon--stroke-1-8" width="19" height="19" aria-hidden="true" focusable="false"><use href="assets/icons.svg#layers"></use></svg>
+          Stock Vault
+        </a>
+        <a class="account-menu__item" role="menuitem" tabindex="-1" href="workspace-settings.html">
+          <svg class="icon icon--stroke-1-8" width="19" height="19" aria-hidden="true" focusable="false"><use href="assets/icons.svg#settings"></use></svg>
+          Workspace Settings
+        </a>
+        <button class="account-menu__item" role="menuitem" tabindex="-1" type="button" data-logout-open>
+          <svg class="icon icon--stroke-1-8" width="19" height="19" aria-hidden="true" focusable="false"><use href="assets/icons.svg#logout"></use></svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content overview" id="main" data-overview>
+    <div class="overview__head">
+      <div>
+        <h1 class="overview__title">Overview</h1>
+        <p class="overview__subtitle">Your stores at a glance: activity, performance, and what needs attention.</p>
+      </div>
+      <div class="overview__actions">
+        <a class="button button--dark" href="create-store.html">
+          <svg class="icon icon--stroke-2-4" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg>
+          Add Store
+        </a>
+
+        <div class="store-scope" data-store-scope>
+          <button class="store-scope__trigger" type="button" aria-expanded="false" aria-controls="store-scope-menu" data-scope-trigger>
+            <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#store"></use></svg>
+            <span class="visually-hidden">Filter by store: </span><span data-scope-label>All Stores</span>
+            <svg class="icon store-scope__chevron" width="15" height="15" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron-down"></use></svg>
+          </button>
+          <fieldset class="store-scope__menu" id="store-scope-menu" hidden data-scope-menu>
+            <legend class="store-scope__legend">Filter by store</legend>
+            <button class="store-scope__clear" type="button" hidden data-scope-clear>Clear</button>
+            <ul class="store-scope__options" data-scope-options></ul>
+          </fieldset>
+        </div>
+
+        <div class="search-field">
+          <label class="visually-hidden" for="overview-search">Search Team Stores</label>
+          <input class="search-field__input" id="overview-search" type="search" placeholder="Search Team Stores" autocomplete="off" data-overview-search>
+          <svg class="icon search-field__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg>
+        </div>
+      </div>
+    </div>
+
+    <section class="frequent-shelf" aria-labelledby="frequent-title" data-frequent-shelf>
+      <div class="section-head">
+        <div class="section-head__titles">
+          <h2 class="section-head__title" id="frequent-title">Frequently Visited</h2>
+          <p class="section-head__note">Updated automatically from your activity</p>
+        </div>
+        <a class="text-link" href="stores.html" data-shelf-all>All stores →</a>
+      </div>
+      <ul class="frequent-shelf__list" data-shelf-list></ul>
+    </section>
+
+    <section aria-labelledby="summary-title">
+      <div class="section-head overview__summary-head">
+        <div class="section-head__titles">
+          <h2 class="section-head__title" id="summary-title">Performance summary</h2>
+          <p class="section-head__note" data-summary-note></p>
+        </div>
+      </div>
+      <ul class="stat-grid">
+        <li class="stat-grid__item">
+          <div class="stat-card">
+            <div class="stat-card__head">
+              <p class="stat-card__label">Total Revenue</p>
+              <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#dollar"></use></svg></span>
+            </div>
+            <p class="stat-card__value" data-kpi="revenue"></p>
+            <p class="stat-card__meta">
+              <span class="trend trend--up"><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="assets/icons.svg#trend-up"></use></svg><span class="visually-hidden">Up </span>12.4%</span>
+              <span class="stat-card__sub">vs last month</span>
+            </p>
+          </div>
+        </li>
+        <li class="stat-grid__item">
+          <a class="stat-card stat-card--link" href="orders.html?origin=overview" title="View all orders">
+            <span class="stat-card__head">
+              <span class="stat-card__label">Orders<svg class="icon stat-card__label-icon" width="13" height="13" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron-right"></use></svg></span>
+              <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#receipt"></use></svg></span>
+            </span>
+            <span class="stat-card__value" data-kpi="orders"></span>
+            <span class="stat-card__meta">
+              <span class="trend trend--up"><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="assets/icons.svg#trend-up"></use></svg><span class="visually-hidden">Up </span>8.1%</span>
+              <span class="stat-card__sub">vs last month</span>
+            </span>
+          </a>
+        </li>
+        <li class="stat-grid__item">
+          <div class="stat-card">
+            <div class="stat-card__head">
+              <p class="stat-card__label">Active Stores</p>
+              <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#store"></use></svg></span>
+            </div>
+            <p class="stat-card__value" data-kpi="active"></p>
+            <p class="stat-card__meta"><span class="stat-card__sub" data-kpi="total"></span></p>
+          </div>
+        </li>
+        <li class="stat-grid__item">
+          <div class="stat-card">
+            <div class="stat-card__head">
+              <p class="stat-card__label">Avg. Order Value</p>
+              <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#wallet"></use></svg></span>
+            </div>
+            <p class="stat-card__value" data-kpi="aov"></p>
+            <p class="stat-card__meta">
+              <span class="trend trend--down"><svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="assets/icons.svg#trend-down"></use></svg><span class="visually-hidden">Down </span>3.2%</span>
+              <span class="stat-card__sub">vs last month</span>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="overview__panels">
+      <section class="panel revenue-chart" aria-labelledby="revenue-title" data-revenue-chart>
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title" id="revenue-title">Revenue &amp; Dealer Profit</h2>
+            <p class="panel__subtitle">Gross revenue across all stores vs. dealer profit — revenue minus manufacturing cost (COGS), platform fee, sales tax, and team fundraising.</p>
+          </div>
+          <div class="scale-toggle" role="group" aria-label="Chart time scale" data-scale-toggle>
+            <button class="scale-toggle__option" type="button" aria-pressed="false" data-scale="day">Day</button>
+            <button class="scale-toggle__option" type="button" aria-pressed="true" data-scale="month">Month</button>
+            <button class="scale-toggle__option" type="button" aria-pressed="false" data-scale="year">Year</button>
+          </div>
+        </div>
+        <dl class="revenue-chart__kpis">
+          <div class="revenue-chart__kpi">
+            <dt class="revenue-chart__kpi-label" data-chart-kpi-label="revenue"></dt>
+            <dd class="revenue-chart__kpi-value"><span class="revenue-chart__kpi-number" data-chart-kpi-value="revenue"></span><span class="revenue-chart__kpi-delta" data-chart-kpi-delta="revenue"></span></dd>
+          </div>
+          <div class="revenue-chart__kpi">
+            <dt class="revenue-chart__kpi-label" data-chart-kpi-label="profit"></dt>
+            <dd class="revenue-chart__kpi-value"><span class="revenue-chart__kpi-number" data-chart-kpi-value="profit"></span><span class="revenue-chart__kpi-delta" data-chart-kpi-delta="profit"></span></dd>
+          </div>
+          <div class="revenue-chart__kpi">
+            <dt class="revenue-chart__kpi-label" data-chart-kpi-label="margin"></dt>
+            <dd class="revenue-chart__kpi-value"><span class="revenue-chart__kpi-number" data-chart-kpi-value="margin"></span><span class="revenue-chart__kpi-delta" data-chart-kpi-delta="margin"></span></dd>
+          </div>
+        </dl>
+        <ul class="revenue-chart__legend">
+          <li class="revenue-chart__legend-item revenue-chart__legend-item--revenue">Revenue <span class="revenue-chart__legend-note">(left axis)</span></li>
+          <li class="revenue-chart__legend-item revenue-chart__legend-item--profit">Dealer Profit <span class="revenue-chart__legend-note">(right axis)</span></li>
+        </ul>
+        <div class="revenue-chart__plot" data-chart-plot>
+          <svg class="revenue-chart__svg" role="img" aria-labelledby="revenue-title" data-chart-svg></svg>
+          <div class="revenue-chart__tooltip" aria-hidden="true" hidden data-chart-tooltip>
+            <p class="revenue-chart__tooltip-title" data-tooltip-title></p>
+            <p class="revenue-chart__tooltip-value revenue-chart__tooltip-value--revenue"><span data-tooltip-revenue></span> <span class="revenue-chart__tooltip-unit">rev</span></p>
+            <p class="revenue-chart__tooltip-value revenue-chart__tooltip-value--profit"><span data-tooltip-profit></span> <span class="revenue-chart__tooltip-unit" data-tooltip-margin></span></p>
+          </div>
+        </div>
+        <ul class="visually-hidden" aria-label="Chart values" data-chart-values></ul>
+      </section>
+
+      <section class="panel leaderboard-panel" aria-labelledby="top-stores-title">
+        <div class="panel__head">
+          <h2 class="panel__title" id="top-stores-title">Top Performing Stores</h2>
+          <a class="text-link" href="stores.html">All stores →</a>
+        </div>
+        <table class="leaderboard" role="table" aria-labelledby="top-stores-title" data-leaderboard>
+          <thead class="leaderboard__head" role="rowgroup">
+            <tr class="leaderboard__head-row" role="row">
+              <th class="leaderboard__cell leaderboard__cell--head leaderboard__cell--store" scope="col" role="columnheader"><button class="sort-button" type="button" data-sort="name"><span class="sort-button__label">Store</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button" type="button" data-sort="created"><span class="sort-button__label">Store Created</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button sort-button--end sort-button--padded" type="button" data-sort="orders"><span class="sort-button__label">Orders</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button sort-button--end sort-button--padded" type="button" data-sort="revenue"><span class="sort-button__label">Revenue</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button sort-button--end sort-button--padded" type="button" data-sort="aov"><span class="sort-button__label">Avg. Order Value</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button sort-button--end" type="button" data-sort="pctOfTotal"><span class="sort-button__label">% of Total Rev.</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button sort-button--end" type="button" data-sort="completion"><span class="sort-button__label">Completion</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+              <th class="leaderboard__cell leaderboard__cell--head" scope="col" role="columnheader"><button class="sort-button sort-button--end" type="button" data-sort="trend"><span class="sort-button__label">Trend</span><svg class="icon icon--stroke-2-5 sort-button__icon" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sort-none"></use></svg></button></th>
+            </tr>
+          </thead>
+          <tbody class="leaderboard__body" role="rowgroup" data-leaderboard-body></tbody>
+        </table>
+      </section>
+
+      <section class="panel" aria-labelledby="windows-title" data-windows-panel>
+        <div class="panel__head">
+          <h2 class="panel__title" id="windows-title">Active Ordering Windows</h2>
+        </div>
+        <ul class="window-list" data-windows-list></ul>
+        <p class="panel__footnote">
+          <svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>
+          <span data-windows-count></span>
+        </p>
+      </section>
+
+      <section class="panel overview__roster-bank" aria-labelledby="roster-title" data-roster-panel>
+        <div class="panel__head">
+          <div>
+            <h2 class="panel__title" id="roster-title">Roster Bank</h2>
+            <p class="panel__subtitle">Checkout captures awaiting roster review</p>
+          </div>
+        </div>
+        <ul class="roster-list" data-roster-list></ul>
+        <p class="panel__footnote">
+          <svg class="icon icon--stroke-1-8" width="14" height="14" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bank-inbox"></use></svg>
+          <span data-roster-total></span>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="modal" aria-labelledby="logout-title" data-logout-dialog>
+    <div class="modal__body">
+      <h2 class="modal__title" id="logout-title">Log out of Team Stores?</h2>
+      <p class="modal__text">You're about to sign out of your Team Stores workspace on this device.</p>
+    </div>
+    <div class="modal__actions">
+      <button class="button button--dialog button--secondary" type="button" data-logout-cancel>Cancel</button>
+      <a class="button button--dialog button--dark" href="landing-page.html">Yes, log out</a>
+    </div>
+  </dialog>
+
+  <div role="status" aria-live="polite" data-toast-region></div>
+
+  <!-- Row and card templates, cloned by the scripts with data. -->
+  <template id="tpl-store-card">
+    <li class="frequent-shelf__item">
+      <a class="store-card store-card--condensed" data-ref="link">
+        <span class="store-card__media">
+          <span class="store-card__tag status-tag" data-ref="tag"></span>
+          <span class="avatar avatar--42" aria-hidden="true" data-ref="avatar"></span>
+        </span>
+        <span class="store-card__body">
+          <span class="store-card__name" data-ref="name"></span>
+          <span class="store-card__type" data-ref="type"></span>
+          <span class="store-card__context">
+            <svg class="icon icon--stroke-2 store-card__context-icon" width="11" height="11" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>
+            <span class="store-card__context-text" data-ref="context"></span>
+          </span>
+        </span>
+        <span class="store-card__footer"><span class="store-card__action">Manage Store</span></span>
+      </a>
+    </li>
+  </template>
+
+  <template id="tpl-shelf-empty">
+    <div class="frequent-shelf__empty">
+      <span class="frequent-shelf__empty-tile"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg></span>
+      <div class="frequent-shelf__empty-text">
+        <p class="frequent-shelf__empty-title">Nothing to shortcut yet</p>
+        <p class="frequent-shelf__empty-copy">Open a store and it earns its place here — the stores you work most land in this row.</p>
+      </div>
+      <a class="button button--outline" href="stores.html">Browse stores →</a>
+    </div>
+  </template>
+
+  <template id="tpl-scope-option">
+    <li>
+      <label class="store-scope__option" data-ref="option">
+        <input class="store-scope__input" type="checkbox" data-ref="input">
+        <span class="store-scope__box" aria-hidden="true"><svg class="icon icon--stroke-3-5 store-scope__check" width="11" height="11" focusable="false"><use href="assets/icons.svg#check"></use></svg></span>
+        <span class="avatar avatar--24" aria-hidden="true" data-ref="avatar"></span>
+        <span class="store-scope__name" data-ref="name"></span>
+      </label>
+    </li>
+  </template>
+
+  <template id="tpl-leaderboard-row">
+    <tr class="leaderboard__row" role="row">
+      <th class="leaderboard__cell" scope="row" role="rowheader">
+        <a class="leaderboard__store" data-ref="link">
+          <span class="avatar" aria-hidden="true" data-ref="avatar"></span>
+          <span class="leaderboard__store-text">
+            <span class="leaderboard__store-name" data-ref="name"></span>
+            <span class="leaderboard__store-sport" data-ref="sport"></span>
+          </span>
+        </a>
+      </th>
+      <td role="cell" class="leaderboard__cell leaderboard__mono leaderboard__mono--muted" data-label="Store Created" data-ref="created"></td>
+      <td role="cell" class="leaderboard__cell leaderboard__cell--numeric leaderboard__mono" data-label="Orders" data-ref="orders"></td>
+      <td role="cell" class="leaderboard__cell leaderboard__cell--numeric leaderboard__mono leaderboard__mono--strong" data-label="Revenue" data-ref="revenue"></td>
+      <td role="cell" class="leaderboard__cell leaderboard__cell--numeric leaderboard__mono" data-label="Avg. Order Value" data-ref="aov"></td>
+      <td role="cell" class="leaderboard__cell" data-label="% of Total Rev.">
+        <span class="leaderboard__metric">
+          <span class="leaderboard__metric-value" data-ref="pct"></span>
+          <span class="meter" aria-hidden="true"><span class="meter__fill" data-ref="pct-bar"></span></span>
+        </span>
+      </td>
+      <td role="cell" class="leaderboard__cell" data-label="Completion">
+        <span class="leaderboard__metric">
+          <span class="leaderboard__metric-value"><span data-ref="completion"></span> <span class="leaderboard__metric-sub" data-ref="roster"></span></span>
+          <span class="meter" aria-hidden="true"><span class="meter__fill" data-ref="completion-bar"></span></span>
+        </span>
+      </td>
+      <td role="cell" class="leaderboard__cell leaderboard__trend" data-label="Trend">
+        <span class="trend leaderboard__trend-value" data-ref="trend"><svg class="icon" width="14" height="14" aria-hidden="true" focusable="false"><use data-ref="trend-icon"></use></svg><span class="visually-hidden" data-ref="trend-direction"></span><span data-ref="trend-value"></span></span>
+      </td>
+    </tr>
+  </template>
+
+  <template id="tpl-leaderboard-empty">
+    <tr role="row">
+      <td class="leaderboard__empty" role="cell" colspan="8">No stores yet.</td>
+    </tr>
+  </template>
+
+  <template id="tpl-window-row">
+    <li class="window-row">
+      <div class="window-row__head">
+        <span class="avatar" aria-hidden="true" data-ref="avatar"></span>
+        <div class="window-row__info">
+          <p class="window-row__name" data-ref="name"></p>
+          <p class="window-row__length" data-ref="length"></p>
+        </div>
+        <span class="pill pill--raised" data-ref="raised"></span>
+      </div>
+      <progress class="progress" max="100" data-ref="progress"></progress>
+      <p class="window-row__dates"><span data-ref="start"></span><span data-ref="end"></span></p>
+    </li>
+  </template>
+
+  <template id="tpl-roster-row">
+    <li class="roster-row">
+      <span class="avatar" aria-hidden="true" data-ref="avatar"></span>
+      <span class="roster-row__info">
+        <span class="roster-row__name" data-ref="name"></span>
+        <span class="roster-row__team" data-ref="team"></span>
+      </span>
+      <span class="roster-row__actions">
+        <span class="pill pill--proposed"><svg class="icon icon--stroke-1-8" width="12" height="12" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bank-inbox"></use></svg><span data-ref="proposed"></span></span>
+        <a class="roster-row__review" data-ref="review">Review<span class="visually-hidden" data-ref="review-context"></span></a>
+      </span>
+    </li>
+  </template>
+
+  <template id="tpl-panel-empty">
+    <p class="panel__empty" data-ref="message"></p>
+  </template>
+
+  <template id="tpl-toast">
+    <div class="toast">
+      <svg class="icon toast__icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#check"></use></svg>
+      <span data-ref="message"></span>
+    </div>
+  </template>
+
+  <template id="tpl-overview-empty">
+    <div class="overview__head">
+      <div>
+        <h1 class="overview__title">Overview</h1>
+        <p class="overview__subtitle">Launch your first store to start tracking performance</p>
+      </div>
+      <div class="overview__actions">
+        <a class="button button--dark" href="create-store.html">
+          <svg class="icon icon--stroke-2-4" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#plus"></use></svg>
+          Add Store
+        </a>
+        <button class="button button--unavailable" type="button" disabled>
+          <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href="assets/icons.svg#store"></use></svg>
+          All Stores
+          <svg class="icon" width="15" height="15" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chevron-down"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <ul class="stat-grid">
+      <li class="stat-grid__item">
+        <div class="stat-card stat-card--ghost">
+          <div class="stat-card__head">
+            <p class="stat-card__label">Total Revenue</p>
+            <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#dollar"></use></svg></span>
+          </div>
+          <p class="stat-card__value">—</p>
+          <p class="stat-card__hint">Your total cumulative payout revenue and performance trends will track here in real time.</p>
+        </div>
+      </li>
+      <li class="stat-grid__item">
+        <div class="stat-card stat-card--ghost">
+          <div class="stat-card__head">
+            <p class="stat-card__label">Orders</p>
+            <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#receipt"></use></svg></span>
+          </div>
+          <p class="stat-card__value">—</p>
+          <p class="stat-card__hint">Order volume across all active stores will accumulate and display here as your athletes shop.</p>
+        </div>
+      </li>
+      <li class="stat-grid__item">
+        <div class="stat-card stat-card--ghost">
+          <div class="stat-card__head">
+            <p class="stat-card__label">Active Stores</p>
+            <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#store"></use></svg></span>
+          </div>
+          <p class="stat-card__value">—</p>
+          <p class="stat-card__hint">The count of live, order-accepting stores in your portfolio will reflect here automatically.</p>
+        </div>
+      </li>
+      <li class="stat-grid__item">
+        <div class="stat-card stat-card--ghost">
+          <div class="stat-card__head">
+            <p class="stat-card__label">Avg. Order Value</p>
+            <span class="stat-card__icon"><svg class="icon" width="18" height="18" aria-hidden="true" focusable="false"><use href="assets/icons.svg#wallet"></use></svg></span>
+          </div>
+          <p class="stat-card__value">—</p>
+          <p class="stat-card__hint">Average dollars spent per order — a key indicator of athlete basket size — will populate here.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="empty-banner">
+      <div class="empty-banner__lead">
+        <span class="empty-banner__tile"><svg class="icon" width="22" height="22" aria-hidden="true" focusable="false"><use href="assets/icons.svg#store"></use></svg></span>
+        <div>
+          <p class="empty-banner__title">Your dashboard is ready — no stores are live yet</p>
+          <p class="empty-banner__copy">Revenue, orders, and analytics populate the moment a store goes live and receives its first order.</p>
+        </div>
+      </div>
+      <a class="button button--dark button--wide" href="stores.html">Create a Store →</a>
+    </div>
+
+    <div class="empty-layout">
+      <div class="empty-layout__column">
+        <section class="panel" aria-labelledby="empty-profit-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="empty-profit-title">Dealer Profit</h2>
+          </div>
+          <div class="ghost-chart">
+            <div class="ghost-chart__axis" aria-hidden="true">
+              <span class="skeleton skeleton--tick"></span>
+              <span class="skeleton skeleton--tick"></span>
+              <span class="skeleton skeleton--tick"></span>
+              <span class="skeleton skeleton--tick"></span>
+              <span class="skeleton skeleton--tick"></span>
+            </div>
+            <div class="ghost-chart__plot">
+              <span class="ghost-chart__gridline" aria-hidden="true"></span>
+              <span class="ghost-chart__gridline" aria-hidden="true"></span>
+              <span class="ghost-chart__gridline" aria-hidden="true"></span>
+              <span class="ghost-chart__gridline" aria-hidden="true"></span>
+              <div class="ghost-chart__bars" aria-hidden="true">
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Oct</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Nov</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Dec</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Jan</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Feb</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Mar</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Apr</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">May</span></div>
+                <div class="ghost-chart__bar-col"><span class="ghost-chart__bar"></span><span class="ghost-chart__month">Jun</span></div>
+              </div>
+              <div class="ghost-chart__overlay">
+                <span class="ghost-chart__tile"><svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="assets/icons.svg#trend-up"></use></svg></span>
+                <div class="ghost-chart__text">
+                  <p class="ghost-chart__title">Performance Charting</p>
+                  <p class="ghost-chart__copy">This space will evolve into a dynamic snapshot of your monthly team store profit margins as orders roll in.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="empty-top-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="empty-top-title">Top Performing Stores</h2>
+            <a class="text-link" href="stores.html">All stores →</a>
+          </div>
+          <div class="ghost-table">
+            <div class="ghost-table__head" aria-hidden="true">
+              <span>Store</span><span class="ghost-table__head-end">Orders</span><span class="ghost-table__head-end">Revenue</span><span class="ghost-table__head-end">Trend</span>
+            </div>
+            <div class="ghost-table__row" aria-hidden="true">
+              <span class="ghost-table__store"><span class="skeleton skeleton--circle"></span><span class="ghost-table__lines"><span class="skeleton skeleton--line-lg ghost-table__name"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-table__sub"></span></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__orders"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__revenue"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__trend"></span></span>
+            </div>
+            <div class="ghost-table__row" aria-hidden="true">
+              <span class="ghost-table__store"><span class="skeleton skeleton--circle"></span><span class="ghost-table__lines"><span class="skeleton skeleton--line-lg ghost-table__name"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-table__sub"></span></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__orders"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__revenue"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__trend"></span></span>
+            </div>
+            <div class="ghost-table__row" aria-hidden="true">
+              <span class="ghost-table__store"><span class="skeleton skeleton--circle"></span><span class="ghost-table__lines"><span class="skeleton skeleton--line-lg ghost-table__name"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-table__sub"></span></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__orders"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__revenue"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__trend"></span></span>
+            </div>
+            <div class="ghost-table__row" aria-hidden="true">
+              <span class="ghost-table__store"><span class="skeleton skeleton--circle"></span><span class="ghost-table__lines"><span class="skeleton skeleton--line-lg ghost-table__name"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-table__sub"></span></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__orders"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__revenue"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__trend"></span></span>
+            </div>
+            <div class="ghost-table__row" aria-hidden="true">
+              <span class="ghost-table__store"><span class="skeleton skeleton--circle"></span><span class="ghost-table__lines"><span class="skeleton skeleton--line-lg ghost-table__name"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-table__sub"></span></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__orders"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__revenue"></span></span>
+              <span class="ghost-table__value"><span class="skeleton skeleton--line-lg ghost-table__trend"></span></span>
+            </div>
+            <div class="ghost-table__cta">
+              <p class="ghost-table__cta-text">Store rankings will appear once sales begin</p>
+              <a class="button button--quiet" href="stores.html">Create a Store →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="empty-layout__column">
+        <section class="panel" aria-labelledby="empty-windows-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="empty-windows-title">Active Ordering Windows</h2>
+          </div>
+          <ul class="ghost-list" aria-hidden="true">
+            <li class="ghost-row ghost-row--window">
+              <div class="ghost-row__head"><span class="skeleton skeleton--circle"></span><span class="ghost-row__lines"><span class="skeleton skeleton--line-lg ghost-row__line-lg"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-row__line-sm"></span></span><span class="skeleton skeleton--soft skeleton--pill ghost-row__pill"></span></div>
+              <span class="skeleton skeleton--soft skeleton--track"></span>
+            </li>
+            <li class="ghost-row ghost-row--window">
+              <div class="ghost-row__head"><span class="skeleton skeleton--circle"></span><span class="ghost-row__lines"><span class="skeleton skeleton--line-lg ghost-row__line-lg"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-row__line-sm"></span></span><span class="skeleton skeleton--soft skeleton--pill ghost-row__pill"></span></div>
+              <span class="skeleton skeleton--soft skeleton--track"></span>
+            </li>
+            <li class="ghost-row ghost-row--window">
+              <div class="ghost-row__head"><span class="skeleton skeleton--circle"></span><span class="ghost-row__lines"><span class="skeleton skeleton--line-lg ghost-row__line-lg"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-row__line-sm"></span></span><span class="skeleton skeleton--soft skeleton--pill ghost-row__pill"></span></div>
+              <span class="skeleton skeleton--soft skeleton--track"></span>
+            </li>
+          </ul>
+          <p class="panel__note">Active ordering window cutoffs will organize and countdown automatically here once your stores go live.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="empty-roster-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="empty-roster-title">Roster Bank</h2>
+          </div>
+          <ul class="ghost-list" aria-hidden="true">
+            <li class="ghost-row ghost-row--roster ghost-row__head"><span class="skeleton skeleton--circle"></span><span class="ghost-row__lines"><span class="skeleton skeleton--line-lg ghost-row__line-lg"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-row__line-sm"></span></span><span class="skeleton skeleton--soft skeleton--pill ghost-row__pill"></span></li>
+            <li class="ghost-row ghost-row--roster ghost-row__head"><span class="skeleton skeleton--circle"></span><span class="ghost-row__lines"><span class="skeleton skeleton--line-lg ghost-row__line-lg"></span><span class="skeleton skeleton--soft skeleton--line-sm ghost-row__line-sm"></span></span><span class="skeleton skeleton--soft skeleton--pill ghost-row__pill"></span></li>
+          </ul>
+          <p class="panel__note">Team-gear checkout captures will queue here as proposed players once buyers opt in — commit them to rosters in one click.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="empty-payouts-title">
+          <div class="panel__head">
+            <h2 class="panel__title" id="empty-payouts-title">Payouts</h2>
+          </div>
+          <div class="ghost-payouts">
+            <div class="ghost-payouts__summary">
+              <div>
+                <p class="ghost-payouts__amount">$—</p>
+                <p class="ghost-payouts__caption">Available to pay out</p>
+              </div>
+              <span class="skeleton skeleton--soft skeleton--pill ghost-payouts__pill" aria-hidden="true"></span>
+            </div>
+            <ul class="ghost-payouts__list">
+              <li class="ghost-payouts__row"><span class="ghost-payouts__label">Pending clearance</span><span class="ghost-payouts__value">$—</span></li>
+              <li class="ghost-payouts__row"><span class="ghost-payouts__label">Paid this season</span><span class="ghost-payouts__value">$—</span></li>
+            </ul>
+            <p class="ghost-payouts__note">Payout status, pending banking clearances, and active ordering window cutoffs will organize themselves automatically right here.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

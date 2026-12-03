@@ -1,0 +1,367 @@
+// Empty-state placeholders: skeleton shapes, the ghost bar chart, the ghost
+// leaderboard and the ghost rows of the side panels. All are decorative.
+@use "sass:list";
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  border-radius: $radius-4;
+  background: $color-ghost-fill;
+
+  &--soft {
+    background: $color-ghost-fill-soft;
+  }
+
+  &--circle {
+    width: $avatar-32;
+    height: $avatar-32;
+    border-radius: $radius-round;
+  }
+
+  &--line-lg {
+    height: $ghost-line-lg;
+  }
+
+  &--line-sm {
+    height: $ghost-line-sm;
+  }
+
+  &--pill {
+    height: $ghost-pill-height;
+    border-radius: $radius-pill;
+  }
+
+  &--track {
+    height: $progress-height;
+    border-radius: $radius-pill;
+  }
+
+  &--tick {
+    width: $ghost-tick-width;
+    height: $ghost-line-lg;
+  }
+}
+
+// ─── Ghost bar chart (Dealer Profit) ───
+.ghost-chart {
+  position: relative;
+  height: $ghost-chart-height;
+  padding-bottom: $space-28;
+  padding-left: $ghost-axis-offset;
+
+  &__axis {
+    position: absolute;
+    top: 0;
+    bottom: $space-28;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: $ghost-axis-width;
+  }
+
+  &__plot {
+    position: relative;
+    height: 100%;
+    border-bottom: $border-width solid $color-line;
+    border-left: $border-width solid $color-line;
+  }
+
+  &__gridline {
+    position: absolute;
+    right: 0;
+    left: 0;
+    border-top: $border-width dashed $color-grid;
+
+    @for $i from 1 through 4 {
+      &:nth-child(#{$i}) {
+        top: ($i - 1) * 25%;
+      }
+    }
+  }
+
+  &__bars {
+    position: absolute;
+    inset: $space-8 $space-8 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $space-12;
+  }
+
+  &__bar-col {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+
+    @for $i from 1 through list.length($ghost-bar-heights) {
+      &:nth-child(#{$i}) .ghost-chart__bar {
+        height: list.nth($ghost-bar-heights, $i);
+      }
+    }
+  }
+
+  &__bar {
+    width: 100%;
+    max-width: $ghost-bar-max-width;
+    border-radius: $radius-5;
+    background: $color-ghost-fill;
+  }
+
+  &__month {
+    position: absolute;
+    bottom: $ghost-label-offset;
+    color: $color-ghost-text-soft;
+    font-size: $font-size-11;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-12;
+  }
+
+  &__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $ghost-tile-size;
+    height: $ghost-tile-size;
+    border-radius: $radius-10;
+    background: $color-fill-soft;
+    color: $color-ghost-text;
+  }
+
+  &__text {
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0 0 $space-8;
+    color: $color-ink;
+    font-size: $font-size-14;
+    font-weight: $font-weight-bold;
+  }
+
+  &__copy {
+    max-width: $ghost-copy-max-width;
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-12-5;
+    line-height: $line-height-body;
+  }
+}
+
+// ─── Ghost leaderboard ───
+.ghost-table {
+  &__head,
+  &__row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.8fr;
+    gap: $space-12;
+  }
+
+  &__head {
+    padding: 0 0 $space-12;
+    border-bottom: $border-width solid $color-line;
+    color: $color-ghost-text;
+    font-size: $font-size-11-5;
+    font-weight: $font-weight-bold;
+    letter-spacing: $tracking-column;
+    text-transform: uppercase;
+  }
+
+  &__head-end {
+    text-align: right;
+  }
+
+  &__row {
+    align-items: center;
+    padding: $space-12 0;
+    border-bottom: $border-width solid $color-line-soft;
+
+    // Rows follow the head row, so row n is child n + 1.
+    @for $i from 1 through list.length($ghost-name-widths) {
+      &:nth-child(#{$i + 1}) .ghost-table__name {
+        width: list.nth($ghost-name-widths, $i);
+      }
+
+      &:nth-child(#{$i + 1}) .ghost-table__sub {
+        width: list.nth($ghost-sub-widths, $i);
+      }
+    }
+  }
+
+  &__store {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-12;
+  }
+
+  &__lines {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__value {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__orders {
+    width: $ghost-cell-orders;
+  }
+
+  &__revenue {
+    width: $ghost-cell-revenue;
+  }
+
+  &__trend {
+    width: $ghost-cell-trend;
+  }
+
+  &__cta {
+    padding: $space-24 0 $space-8;
+    text-align: center;
+  }
+
+  &__cta-text {
+    margin: 0 0 $space-12;
+    color: $color-muted;
+    font-size: $font-size-13-5;
+  }
+}
+
+// ─── Ghost rows (ordering windows, roster bank) ───
+.ghost-list {
+  @include list-reset;
+}
+
+.ghost-row {
+  padding: $space-16 0;
+  border-bottom: $border-width solid $color-line;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: $space-12;
+  }
+
+  &--window &__head {
+    margin-bottom: $space-12;
+  }
+
+  &__lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &--window &__line-lg {
+    width: list.nth($ghost-window-widths, 1);
+  }
+
+  &--window &__line-sm {
+    width: list.nth($ghost-window-widths, 2);
+  }
+
+  &--roster &__line-lg {
+    width: list.nth($ghost-roster-widths, 1);
+  }
+
+  &--roster &__line-sm {
+    width: list.nth($ghost-roster-widths, 2);
+  }
+
+  &--window &__pill {
+    width: $ghost-pill-window;
+  }
+
+  &--roster &__pill {
+    width: $ghost-pill-roster;
+  }
+}
+
+// ─── Ghost payouts ───
+.ghost-payouts {
+  &__summary {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: $space-16;
+  }
+
+  &__amount {
+    margin: 0;
+    color: $color-ghost-value;
+    font-family: $font-display;
+    font-size: $font-size-26;
+    font-weight: $font-weight-extrabold;
+    line-height: $line-height-none;
+  }
+
+  &__caption {
+    margin: $space-4 0 0;
+    color: $color-ghost-text;
+    font-size: $font-size-12;
+  }
+
+  &__pill {
+    width: $ghost-pill-payout;
+  }
+
+  &__list {
+    @include list-reset;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-8 0;
+    border-bottom: $border-width solid $color-line-soft;
+    font-size: $font-size-13;
+  }
+
+  // Each label starts with an 8px status dot.
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-8;
+    color: $color-ghost-text;
+
+    &::before {
+      content: "";
+      width: $dot-size;
+      height: $dot-size;
+      border-radius: $radius-round;
+      background: $color-ghost-value;
+    }
+  }
+
+  &__value {
+    color: $color-ghost-value;
+    font-weight: $font-weight-bold;
+  }
+
+  &__note {
+    margin: $space-8 0 0;
+    padding-top: $space-16;
+    border-top: $border-width solid $color-line;
+    color: $color-muted-light;
+    font-size: $font-size-12-5;
+    line-height: $line-height-note;
+  }
+}

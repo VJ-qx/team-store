@@ -1,0 +1,159 @@
+// Store-scope multi-select: trigger button and the checkbox dropdown.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.store-scope {
+  position: relative;
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-8;
+    padding: $space-12 $space-16;
+    border: $border-width solid $color-border;
+    border-radius: $radius-8;
+    background: $color-surface;
+    color: $color-ink;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-semibold;
+
+    &.is-filtered {
+      border-color: $color-border-strong;
+      background: $color-grid;
+    }
+  }
+
+  &__chevron {
+    color: $color-muted;
+  }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + #{$space-8});
+    right: 0;
+    z-index: $z-scope-menu;
+    width: $scope-menu-width;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: $border-width solid $color-border-menu;
+    border-radius: $radius-10;
+    background: $color-surface;
+    box-shadow: $shadow-menu;
+
+    // Set by the script when right alignment would push the menu off the
+    // left edge of the viewport (button wrapped to the start of a row).
+    &--start {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  // Header row "FILTER BY STORE"; floated so it lays out as a normal box.
+  &__legend {
+    float: left;
+    width: 100%;
+    padding: $space-12 $space-16;
+    border-bottom: $border-width solid $color-line;
+    color: $color-muted;
+    font-size: $font-size-12;
+    font-weight: $font-weight-bold;
+    line-height: $scope-menu-head-line-height;
+    letter-spacing: $tracking-menu-label;
+    text-transform: uppercase;
+  }
+
+  // Sits in the header row, vertically centered on it.
+  &__clear {
+    position: absolute;
+    top: 0;
+    right: $space-16;
+    display: flex;
+    align-items: center;
+    height: $scope-menu-head-height;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $color-accent;
+    font-size: $font-size-12-5;
+    font-weight: $font-weight-semibold;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__options {
+    @include list-reset;
+    clear: both;
+    max-height: $scope-menu-list-max-height;
+    padding: $space-8 0;
+    overflow-y: auto;
+  }
+
+  &__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $space-12;
+    width: 100%;
+    padding: $space-8 $space-16;
+    line-height: $line-height-control;
+    cursor: pointer;
+
+    &.is-selected {
+      background: $color-surface-tint;
+    }
+  }
+
+  // The native checkbox stays focusable and operable; the box draws it.
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  &__box {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $checkbox-size;
+    height: $checkbox-size;
+    border: $border-width-checkbox solid $color-border-strong;
+    border-radius: $radius-4;
+    background: $color-surface;
+    color: $color-on-dark;
+  }
+
+  &__check {
+    visibility: hidden;
+  }
+
+  &__input:checked + &__box {
+    border-color: $color-ink;
+    background: $color-ink;
+  }
+
+  &__input:checked + &__box &__check {
+    visibility: visible;
+  }
+
+  // Focus shows around the whole option row.
+  &__input:focus-visible ~ &__name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include default-focus-ring;
+  }
+
+  &__name {
+    @include ellipsis;
+    color: $color-ink;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-semibold;
+  }
+}

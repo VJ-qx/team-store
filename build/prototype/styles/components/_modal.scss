@@ -1,0 +1,110 @@
+// Confirmation dialog (native <dialog> opened with showModal()). JS adds
+// .is-closing for the exit animation before closing it.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.modal {
+  width: $modal-width;
+  max-width: calc(100vw - #{$modal-viewport-margin});
+  padding: 0;
+  border: 0;
+  border-radius: $radius-8;
+  background: $color-surface;
+  color: $color-ink;
+  box-shadow: $shadow-modal;
+
+  &::backdrop {
+    background: $color-overlay;
+    -webkit-backdrop-filter: blur($overlay-blur);
+    backdrop-filter: blur($overlay-blur);
+  }
+
+  @include motion-safe {
+    &[open] {
+      animation: modal-pop-in $duration-200 $ease-pop-in;
+    }
+
+    &[open]::backdrop {
+      animation: modal-fade-in $duration-180 ease-out;
+    }
+
+    &.is-closing {
+      animation: modal-pop-out $duration-160 $ease-pop-out forwards;
+    }
+
+    &.is-closing::backdrop {
+      animation: modal-fade-out $duration-160 ease forwards;
+    }
+  }
+
+  &__body {
+    padding: $space-28 $space-32 $space-8;
+  }
+
+  &__title {
+    margin: 0;
+    color: $color-ink;
+    font-family: $font-display;
+    font-size: $font-size-20;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: $tracking-tight;
+  }
+
+  &__text {
+    margin: $space-10 0 0;
+    color: $color-muted;
+    font-size: $font-size-14;
+    line-height: $line-height-body;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-12;
+    padding: $space-24 $space-32 $space-28;
+  }
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY($space-8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modal-pop-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY($space-4);
+  }
+}

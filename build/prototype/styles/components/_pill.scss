@@ -1,0 +1,57 @@
+// Pills and tags: store status tag, context pill, raised pill, proposed pill.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.status-tag {
+  padding: $space-3 $space-8;
+  border-radius: $radius-pill;
+  font-size: $font-size-10;
+  font-weight: $font-weight-bold;
+
+  &--open {
+    background: $color-tag-open-bg;
+    color: $color-tag-open-text;
+  }
+
+  &--draft {
+    background: $color-tag-draft-bg;
+    color: $color-tag-draft-text;
+  }
+
+  &--hold {
+    background: $color-tag-hold-bg;
+    color: $color-tag-hold-text;
+  }
+
+  &--archived {
+    background: $color-tag-archived-bg;
+    color: $color-tag-archived-text;
+  }
+}
+
+.pill {
+  flex-shrink: 0;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-bold;
+
+  // "$1,614 raised" on ordering windows.
+  &--raised {
+    padding: $space-8 $space-16;
+    background: $color-positive-soft;
+    color: $color-positive;
+    font-size: $font-size-13;
+  }
+
+  // "216 proposed" on Roster Bank rows.
+  &--proposed {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-6;
+    padding: $space-4 $space-10;
+    border: $border-width solid $color-proposed-border;
+    background: $color-proposed-bg;
+    color: $color-proposed-text;
+    font-size: $font-size-11;
+    font-weight: $font-weight-extrabold;
+  }
+}

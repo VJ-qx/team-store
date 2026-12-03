@@ -1,0 +1,67 @@
+// Roster Bank row: store, team and capture count, proposed pill, Review link.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.roster-list {
+  @include list-reset;
+}
+
+.roster-row {
+  display: flex;
+  align-items: center;
+  gap: $space-12;
+  padding: $space-16 0;
+  border-bottom: $border-width solid $color-line-soft;
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    @include ellipsis;
+    display: block;
+    color: $color-ink;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-bold;
+  }
+
+  &__team {
+    @include ellipsis;
+    display: block;
+    margin-top: $space-1;
+    color: $color-muted;
+    font-size: $font-size-12;
+  }
+
+  // Pill and Review stay together (they wrap as one on mobile).
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: $space-12;
+  }
+
+  // Hovering anywhere on the row lights the Review link.
+  &__review {
+    flex-shrink: 0;
+    padding: $space-7 $space-14;
+    border: $border-width solid transparent;
+    border-radius: $radius-6;
+    background: transparent;
+    color: $color-ink;
+    font-size: $font-size-12;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-control;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline-offset: 0;
+    }
+  }
+
+  &:hover &__review {
+    border-color: $color-border;
+    background: $color-surface;
+  }
+}

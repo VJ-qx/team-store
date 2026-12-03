@@ -1,0 +1,319 @@
+// Design tokens: every color, font, spacing step, radius, shadow and
+// component dimension used by the build. A reskin or rebrand changes values
+// here only. Pixel values are written in px and converted to rem by rem().
+@use "sass:math";
+
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
+
+// ─── Breakpoints ───
+// desktop-narrow: below the prototype's 1280px minimum width, where the
+// desktop layout runs fluid. tablet: up to 1023px (checked at 768px).
+// mobile: up to 743px (checked at 375px, reflows down to 320px).
+$breakpoint-desktop-min: 1280px;
+$breakpoint-tablet-max: 1023px;
+$breakpoint-mobile-max: 743px;
+
+// ─── Colors ───
+$color-ink: #0e0e10;
+$color-muted: #6b6b72;
+$color-muted-light: #9a9aa1;
+$color-muted-label: #71717a;
+$color-axis-text: #a4a4ab;
+$color-page-bg: #fbfbfc;
+$color-surface: #ffffff;
+$color-surface-tint: #fafafb;
+$color-on-dark: #ffffff;
+$color-line: #ececf0;
+$color-line-header: #e8e8ec;
+$color-line-soft: #f4f4f6;
+$color-divider: #e4e4e7;
+$color-grid: #f1f1f3;
+$color-border: #d4d4d8;
+$color-border-input: #d8d8de;
+$color-border-strong: #c4c4c8;
+$color-border-menu: #e5e5e9;
+$color-fill-soft: #f5f5f7;
+$color-hover-bg: #f7f7f8;
+$color-nav: #3f3f46;
+$color-accent: #e1251b;
+$color-positive: #1f9d55;
+$color-positive-soft: #dcf6e3;
+$color-link: #2563eb;
+$color-warning: #e0a92b;
+$color-track: #ececef;
+$color-progress: #5cb924;
+$color-toast-check: #3acc7a;
+$color-tag-open-bg: #d8f5e3;
+$color-tag-open-text: #1f7a44;
+$color-tag-draft-bg: #ebebed;
+$color-tag-draft-text: #6b6b72;
+$color-tag-hold-bg: #fdeecb;
+$color-tag-hold-text: #92670b;
+$color-tag-archived-bg: #e4e4e7;
+$color-tag-archived-text: #52525b;
+$color-proposed-bg: #fdf6e7;
+$color-proposed-border: #efdcae;
+$color-proposed-text: #8a5f10;
+$color-chart-revenue: #7c3aed;
+$color-chart-profit: #d97706;
+$color-chart-profit-axis: #b45309;
+$color-tooltip-revenue: #c4b5fd;
+$color-tooltip-profit: #fcd34d;
+$color-glyph-fallback: #3f3f46;
+$color-avatar-fallback: #1d3a8a;
+$color-overlay: rgba(20, 20, 30, 0.45);
+// Empty-state skeleton fills and ghost text.
+$color-ghost-fill: #ebebed;
+$color-ghost-fill-soft: #f1f1f3;
+$color-ghost-text: #c4c4c8;
+$color-ghost-text-soft: #d4d4d8;
+$color-ghost-value: #d8d8dc;
+$color-banner-tile: #fff0ef;
+
+// ─── Typography ───
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-display: "Archivo", sans-serif;
+$font-mono: "JetBrains Mono", monospace;
+
+$font-size-9-5: rem(9.5px);
+$font-size-10: rem(10px);
+$font-size-10-5: rem(10.5px);
+$font-size-11: rem(11px);
+$font-size-11-5: rem(11.5px);
+$font-size-12: rem(12px);
+$font-size-12-5: rem(12.5px);
+$font-size-13: rem(13px);
+$font-size-13-5: rem(13.5px);
+$font-size-14: rem(14px);
+$font-size-15: rem(15px);
+$font-size-15-5: rem(15.5px);
+$font-size-17: rem(17px);
+$font-size-20: rem(20px);
+$font-size-24: rem(24px);
+$font-size-26: rem(26px);
+$font-size-27: rem(27px);
+$font-size-32: rem(32px);
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+$line-height-base: 1.4;
+$line-height-none: 1;
+$line-height-control: normal;
+$line-height-subtitle: 1.45;
+$line-height-body: 1.55;
+$line-height-note: 1.6;
+$line-height-16: rem(16px);
+$line-height-20: rem(20px);
+$line-height-32: rem(32px);
+
+$tracking-label: 0.07em;
+$tracking-column: 0.05em;
+$tracking-menu-label: 0.04em;
+$tracking-tile-label: 0.03em;
+$tracking-wordmark: 0.14em;
+$tracking-nav: 0.08em;
+$tracking-initials: 0.02em;
+$tracking-title: 0.01em;
+$tracking-tight: -0.01em;
+$tracking-heading: rem(-0.3px);
+
+// ─── Spacing (named by their px value) ───
+$space-1: rem(1px);
+$space-2: rem(2px);
+$space-3: rem(3px);
+$space-3-5: rem(3.5px);
+$space-4: rem(4px);
+$space-5: rem(5px);
+$space-6: rem(6px);
+$space-7: rem(7px);
+$space-8: rem(8px);
+$space-9: rem(9px);
+$space-10: rem(10px);
+$space-12: rem(12px);
+$space-14: rem(14px);
+$space-15: rem(15px);
+$space-16: rem(16px);
+$space-18: rem(18px);
+$space-20: rem(20px);
+$space-22: rem(22px);
+$space-24: rem(24px);
+$space-28: rem(28px);
+$space-32: rem(32px);
+$space-40: rem(40px);
+$space-44: rem(44px);
+$space-80: rem(80px);
+
+// ─── Radii ───
+$radius-4: rem(4px);
+$radius-5: rem(5px);
+$radius-6: rem(6px);
+$radius-7: rem(7px);
+$radius-8: rem(8px);
+$radius-9: rem(9px);
+$radius-10: rem(10px);
+$radius-12: rem(12px);
+$radius-pill: 999px;
+$radius-round: 50%;
+
+// ─── Borders ───
+$border-width: 1px;
+$scrollbar-thumb-border: 2px;
+$border-width-checkbox: 1.5px;
+$border-width-nav: 3px;
+
+// ─── Shadows ───
+$shadow-card: 0 1px 2px rgba(20, 20, 30, 0.03);
+$shadow-card-hover: 0 8px 22px rgba(20, 20, 30, 0.09);
+$shadow-stat-hover: 0 6px 18px rgba(20, 20, 30, 0.07);
+$shadow-segment: 0 1px 2px rgba(20, 20, 30, 0.1);
+$shadow-menu: 0 12px 32px rgba(20, 20, 30, 0.14);
+$shadow-account-menu: 0 16px 40px rgba(20, 20, 30, 0.16);
+$shadow-tooltip: 0 6px 18px rgba(20, 20, 30, 0.22);
+$shadow-toast: 0 8px 24px rgba(20, 20, 30, 0.3);
+$shadow-modal: 0 24px 48px rgba(20, 20, 30, 0.2);
+
+// ─── Icon strokes ───
+$icon-stroke: 1.6;
+$icon-stroke-1-8: 1.8;
+$icon-stroke-2: 2;
+$icon-stroke-2-2: 2.2;
+$icon-stroke-2-4: 2.4;
+$icon-stroke-2-5: 2.5;
+$icon-stroke-3-5: 3.5;
+
+// ─── Motion ───
+$duration-100: 0.1s;
+$duration-120: 0.12s;
+$duration-140: 0.14s;
+$duration-150: 0.15s;
+$duration-160: 0.16s;
+$duration-180: 0.18s;
+$duration-200: 0.2s;
+$duration-250: 0.25s;
+$ease-pop-in: cubic-bezier(0.16, 0.9, 0.3, 1);
+$ease-pop-out: cubic-bezier(0.4, 0, 1, 1);
+$opacity-pressed: 0.55;
+$opacity-sort-idle: 0.45;
+$hover-lift: rem(-1px);
+$overlay-blur: 2px;
+
+// ─── Layers ───
+$z-chart-tooltip: 5;
+$z-header: 50;
+$z-scope-menu: 60;
+$z-account-menu: 80;
+$z-toast: 200;
+$z-skip-link: 300;
+
+// ─── Layout ───
+$content-max-width: rem(1376px);
+$page-gutter: $space-32;
+$main-min-height-offset: rem(114px);
+
+// ─── Component dimensions ───
+$header-height: rem(92px);
+$header-padding-x: $space-40;
+$header-logo-height: rem(38px);
+$header-divider-height: rem(28px);
+$avatar-24: rem(24px);
+$avatar-32: rem(32px);
+$avatar-36: rem(36px);
+$avatar-42: rem(42px);
+$account-menu-width: rem(252px);
+$account-menu-offset: rem(-6px);
+$account-glyph-size: rem(19px);
+$account-glyph-max-height: rem(17px);
+$search-min-width: rem(240px);
+$search-icon-inset: $space-12;
+$store-card-width: rem(300px);
+$store-card-media-height: rem(78px);
+$store-card-tag-inset: $space-9;
+$store-card-logo-max-width: rem(64px);
+$store-card-logo-max-height: rem(54px);
+$icon-tile-size: rem(36px);
+$scope-menu-width: rem(280px);
+$scope-menu-list-max-height: rem(280px);
+$scope-menu-head-line-height: rem(16.8px);
+$scope-menu-head-height: rem(40.8px);
+$checkbox-size: rem(16px);
+$legend-dot-size: rem(9px);
+$chart-tile-min-width: rem(200px);
+$chart-height: rem(380px);
+$chart-zone-bottom: rem(44px);
+$chart-line-width: 2.5;
+$chart-grid-dash: 3 4;
+$chart-crosshair-dash: 3 3;
+// Panel inner width at desktop: 1376 content - 2 x 24 padding - 2 x 1 border.
+$leaderboard-reference-width: 1326px;
+$leaderboard-store-min-width: 190px;
+$leaderboard-column-gap: 12px;
+$leaderboard-columns: 8;
+$leaderboard-store-fr: 1.8;
+$leaderboard-meter-width: 70%;
+$meter-height: rem(4px);
+$progress-height: rem(8px);
+$dot-size: rem(8px);
+$modal-width: rem(440px);
+$modal-viewport-margin: $space-32;
+$empty-tile-size: rem(38px);
+$banner-tile-size: rem(44px);
+$ghost-tile-size: rem(40px);
+$ghost-chart-height: rem(260px);
+$ghost-axis-width: rem(44px);
+$ghost-axis-offset: rem(48px);
+$ghost-bar-max-width: rem(32px);
+$ghost-label-offset: rem(-24px);
+$ghost-copy-max-width: rem(280px);
+$empty-side-column: rem(380px);
+
+// Measured widths of the header content (spec, Dimensions; rounded up to
+// the next 0.1px so the content always fits), used to reduce header
+// spacing on tablet and mobile only by the shortfall.
+$header-brand-width: 235.1px;
+$header-nav-width: 361.3px;
+$header-account-width: 66px;
+$header-tabs-text-width: 245.3px;
+// Mobile header row 1 floors (spec rule c2): side padding, brand gaps, and
+// the free space kept between the brand link and the account button.
+$header-padding-x-min: 16px;
+$header-brand-gap: 20px;
+$header-brand-gap-min: 8px;
+$header-row1-free-min: 8px;
+
+// Derived tablet and mobile sizes (no prototype source; standard sections 8, 10).
+$header-row-height-mobile: rem(64px);
+$nav-row-height-mobile: rem(48px);
+$touch-target-primary: rem(44px);
+$touch-target-secondary: rem(24px);
+$leaderboard-stack-gap-x: $space-24;
+$leaderboard-stack-gap-y: $space-8;
+$leaderboard-stack-metric-width: 50%;
+$leaderboard-stack-min-column: rem(190px);
+
+// Empty-state skeleton shapes (prototype literals).
+$ghost-line-lg: rem(12px);
+$ghost-line-sm: rem(8px);
+$ghost-tick-width: rem(28px);
+$ghost-cell-orders: rem(28px);
+$ghost-cell-revenue: rem(48px);
+$ghost-cell-trend: rem(32px);
+$ghost-pill-height: rem(24px);
+$ghost-pill-window: rem(36px);
+$ghost-pill-roster: rem(84px);
+$ghost-pill-payout: rem(64px);
+$ghost-bar-heights: 32%, 48%, 68%, 42%, 58%, 78%, 88%, 92%, 55%;
+$ghost-name-widths: rem(80px), rem(65px), rem(55px), rem(45px), rem(35px);
+$ghost-sub-widths: rem(48px), rem(39px), rem(33px), rem(27px), rem(21px);
+$ghost-window-widths: 70%, 45%;
+$ghost-roster-widths: 60%, 40%;
+// Derived: widths below which the empty-state regions narrow (rule c).
+// Column: the ghost leaderboard headings no longer fit inside the 24px
+// panel padding. Chart: nine month labels (about 21px apart) no longer fit.
+$empty-column-narrow: 265.98px;
+$ghost-chart-narrow: 193.98px;

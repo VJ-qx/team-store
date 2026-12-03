@@ -1,0 +1,86 @@
+// Buttons and button-styled links, plus the plain blue text link.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-8;
+  padding: $space-12 $space-16;
+  border: 0;
+  border-radius: $radius-8;
+  font-family: inherit;
+  font-size: $font-size-13-5;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-control;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+
+  // Primary dark action (Add Store, Create a Store, Yes, log out).
+  &--dark {
+    background: $color-ink;
+    color: $color-on-dark;
+  }
+
+  // Dark call to action with wider padding that never wraps.
+  &--wide {
+    flex-shrink: 0;
+    padding: $space-12 $space-24;
+    white-space: nowrap;
+  }
+
+  // Dialog footer buttons.
+  &--dialog {
+    padding: $space-12 $space-20;
+  }
+
+  // White button with a light border (dialog Cancel).
+  &--secondary {
+    border: $border-width solid $color-border-input;
+    background: $color-surface;
+    color: $color-ink;
+  }
+
+  // White button with an ink border (empty Frequently Visited shelf).
+  &--outline {
+    flex-shrink: 0;
+    padding: $space-9 $space-16;
+    border: $border-width solid $color-ink;
+    border-radius: $radius-7;
+    background: $color-surface;
+    color: $color-ink;
+    font-size: $font-size-12-5;
+  }
+
+  // Transparent button with a light border (empty leaderboard).
+  &--quiet {
+    padding: $space-8 $space-16;
+    border: $border-width solid $color-line;
+    border-radius: $radius-7;
+    background: transparent;
+    color: $color-ink;
+    font-size: $font-size-13;
+  }
+
+  // Unavailable control (empty-state store filter).
+  &--unavailable,
+  &--unavailable:disabled {
+    border: $border-width solid $color-line;
+    background: $color-fill-soft;
+    color: $color-ghost-text;
+    font-weight: $font-weight-semibold;
+    cursor: not-allowed;
+  }
+}
+
+.text-link {
+  @include text-link;
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+}

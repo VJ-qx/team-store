@@ -1,0 +1,27 @@
+// Store monogram circle. The background is the store's team color, set from
+// data through the --avatar-color custom property.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.avatar {
+  @include monogram($avatar-32, $font-size-11);
+  background: var(--avatar-color, #{$color-avatar-fallback});
+
+  &--24 {
+    width: $avatar-24;
+    height: $avatar-24;
+    font-size: $font-size-9-5;
+  }
+
+  &--42 {
+    width: $avatar-42;
+    height: $avatar-42;
+    font-family: $font-display;
+    font-size: $font-size-13-5;
+  }
+
+  // A white team color gets a border so the circle stays visible.
+  &--light {
+    border: $border-width solid $color-border;
+  }
+}

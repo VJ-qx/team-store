@@ -1,0 +1,48 @@
+// Active ordering window row: store, window length, raised pill, elapsed
+// progress and the window's start and end dates.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.window-list {
+  @include list-reset;
+}
+
+.window-row {
+  padding: $space-20 0;
+  border-bottom: $border-width solid $color-line;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: $space-12;
+    margin-bottom: $space-16;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    @include ellipsis;
+    margin: 0;
+    color: $color-ink;
+    font-size: $font-size-13-5;
+    font-weight: $font-weight-bold;
+  }
+
+  &__length {
+    margin: $space-1 0 0;
+    color: $color-muted;
+    font-size: $font-size-12;
+  }
+
+  &__dates {
+    display: flex;
+    justify-content: space-between;
+    margin: $space-12 0 0;
+    color: $color-muted-light;
+    font-size: $font-size-12-5;
+    font-weight: $font-weight-semibold;
+  }
+}

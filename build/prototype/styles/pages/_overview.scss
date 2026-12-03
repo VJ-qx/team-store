@@ -1,0 +1,118 @@
+// Overview screen: page heading and actions, section spacing, and the
+// empty-state layout (banner and two-column grid).
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.overview {
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: $space-24;
+  }
+
+  &__title {
+    margin: 0 0 $space-8;
+    color: $color-ink;
+    font-family: $font-display;
+    font-size: $font-size-24;
+    font-weight: $font-weight-extrabold;
+    letter-spacing: $tracking-heading;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-14;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-12;
+  }
+
+  // Performance summary label row sits 8px lower than its section start.
+  &__summary-head {
+    padding-top: $space-8;
+  }
+
+  &__panels {
+    display: flex;
+    flex-direction: column;
+    gap: $space-16;
+    min-width: 0;
+  }
+
+  &__roster-bank {
+    margin-top: $space-16;
+  }
+
+  // ─── Empty state ───
+  &--empty &__title {
+    margin: 0;
+    font-size: $font-size-27;
+    letter-spacing: $tracking-tight;
+  }
+
+  &--empty &__subtitle {
+    margin-top: $space-4;
+  }
+}
+
+.empty-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-24;
+  margin-bottom: $space-16;
+  padding: $space-20 $space-24;
+  border: $border-width solid $color-line;
+  border-radius: $radius-12;
+  background: $color-surface;
+
+  &__lead {
+    display: flex;
+    align-items: center;
+    gap: $space-16;
+  }
+
+  &__tile {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $banner-tile-size;
+    height: $banner-tile-size;
+    border-radius: $radius-10;
+    background: $color-banner-tile;
+    color: $color-accent;
+  }
+
+  &__title {
+    margin: 0 0 $space-4;
+    color: $color-ink;
+    font-size: $font-size-15;
+    font-weight: $font-weight-extrabold;
+  }
+
+  &__copy {
+    margin: 0;
+    color: $color-muted;
+    font-size: $font-size-13-5;
+  }
+}
+
+.empty-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $empty-side-column;
+  align-items: start;
+  gap: $space-16;
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: $space-16;
+    min-width: 0;
+  }
+}

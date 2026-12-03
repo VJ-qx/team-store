@@ -1,0 +1,28 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Label row shared by the shelf and the performance summary:
+// uppercase heading, small note, optional link on the right.
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $space-10;
+
+  &__titles {
+    display: flex;
+    align-items: baseline;
+    gap: $space-10;
+  }
+
+  &__title {
+    @include section-label;
+    margin: 0;
+  }
+
+  &__note {
+    margin: 0;
+    color: $color-muted-light;
+    font-size: $font-size-11-5;
+  }
+}

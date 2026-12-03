@@ -1,0 +1,33 @@
+// Day / Month / Year segmented control.
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.scale-toggle {
+  display: inline-flex;
+  gap: $space-2;
+  padding: $space-4;
+  border: $border-width solid $color-line;
+  border-radius: $radius-9;
+  background: $color-fill-soft;
+
+  &__option {
+    padding: $space-8 $space-16;
+    border: 0;
+    border-radius: $radius-6;
+    background: transparent;
+    color: $color-muted;
+    font-size: $font-size-12-5;
+    font-weight: $font-weight-bold;
+    box-shadow: none;
+
+    @include motion-safe {
+      transition: background $duration-120, color $duration-120;
+    }
+
+    &[aria-pressed="true"] {
+      background: $color-surface;
+      color: $color-ink;
+      box-shadow: $shadow-segment;
+    }
+  }
+}
